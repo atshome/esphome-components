@@ -25,7 +25,10 @@ on_boot:
     then:
       - text_sensor.template.publish:
           id: lora_sensor
-          state: "_____" 
+          state: "_____"
+api: 
+  custom_services: true # This Line is Required
+
 external_components:
   - source: github://atshome/esphome-components
 spi: #SPI BUS
@@ -36,7 +39,7 @@ spi: #SPI BUS
 
 ## Usage examples
 
-ATTENTION: Add SPI Bus and Lora Connect and Lora Receive Can be Added Simultaneously
+ATTENTION: Add SPI Bus and add custom_services: true for Receiver and Lora Connect and Lora Receive Can be Added Simultaneously
 
 1. Receiver Needs this Code
 
@@ -53,6 +56,9 @@ on_boot:
       - text_sensor.template.publish:
           id: lora_sensor
           state: "_____"
+
+api:  # This Line is Required
+  custom_services: true # This Line is Required
 
 external_components:
   - source: github://atshome/esphome-components
