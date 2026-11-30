@@ -28,6 +28,10 @@ on_boot:
           state: "_____" 
 external_components:
   - source: github://atshome/esphome-components
+spi: #SPI BUS
+  clk_pin: D5
+  miso_pin: D6
+  mosi_pin: D7
 ```
 
 ## Usage examples
@@ -52,6 +56,11 @@ on_boot:
 
 external_components:
   - source: github://atshome/esphome-components
+
+spi: #SPI BUS
+  clk_pin: D5
+  miso_pin: D6
+  mosi_pin: D7
 
 lora_receiver: # Lora Receiver Component
   id: lora_receive
