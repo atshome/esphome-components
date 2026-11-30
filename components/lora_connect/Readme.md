@@ -12,80 +12,81 @@
 
 A collection of my ESPHome components.
 
-To use this repository you should confugure it inside your yaml-configuration:
+To use this repository you should configure it inside your yaml-configuration:
 
 ```yaml
+esphome:
+  name: receiver
+  friendly_name: receiver
+  libraries:
+    - "SPI"
+    - "sandeepmistry/LoRa@^0.8.0"  # Add LoRa library
 external_components:
   - source: github://atshome/esphome-components
-
-esp_now_connect:
-  id: espnow
-  commands:
+spi: #SPI BUS
+  clk_pin: D5
+  miso_pin: D6
+  mosi_pin: D7
 ```
 
 ## Usage examples
 
-ATTENTION: Make sure to use the latest arduino version as this uses the new esp-now broadcast feature. And it's recommended to use the same channel as your wifi router.
+ATTENTION: Add SPI Bus and Lora Connect and Lora Receive Can be Added Simultaneously
 
-1. Node1 contains simple gpio switch
+1. Transmitter Needs this Code
 
 ```yaml
 
 esphome:
-  name: node1
-  friendly_name: Node1
-esp8266:
-  board: nodemcuv2
-  framework:
-    version: recommended
-
+  name: Transmitter
+  friendly_name: Transmitter
+  libraries:
+    - "SPI"
+    - "sandeepmistry/LoRa@^0.8.0"  # Add LoRa library
 external_components:
   - source: github://atshome/esphome-components
 
-esp_now_connect:
-  id: espnow
-  commands:
-    - led toggle: |-
-        id(led)->toggle();
-switch:
-  - platform: gpio
-    id: led
-    name: "Switch 1"
-    pin: GPIO2
-    inverted: true
+spi: #SPI BUS
+  clk_pin: D5
+  miso_pin: D6
+  mosi_pin: D7
+
+lora_connect:
+  id: lora_send
 
 ```
 
-2. Node2 contains a Button
+2. You Can Send Message Using Lambda, either with Binary Sensor State Changes or Switch State Changes or Template a Switch
 
 ```yaml
 
-external_components:
-  - source: github://atshome/esphome-components
-
-esp_now_connect:
-  id: espnow
-  
-binary_sensor:
-  - platform: gpio
-    pin:
-      number: D2
-      mode: input_pullup
-    name: "Button"
-    on_press:
-      - lambda: |-
-          id(espnow)->send("led toggle");
+on_press:
+    - lambda: |-
+        id(lora_send)->send("Hello");
 
 ```
 
+3. Add Reset Switch
+
+```yaml
+switch: # Switch to Reset and Initialize Lora
+  - platform: template
+    id: template1
+    name: INIT SX1278
+    turn_on_action: 
+      then:
+        - switch.turn_on: rst
+        - delay: 50ms
+        - switch.turn_off: rst
+        - delay: 50ms
+        - lambda: |-
+            id(lora_receive)->initialize_lora();
+```
 ## What's next
 
 * Waiting for Your Suggestions 😁😁
 
-
 ## Acknowledgments
-
-THIS REPO is Ported from (https://github.com/iphong/esphome-espnow) all Thanks to (iphong) (https://github.com/iphong)
 
 You are free to use and modify these code to better fit your project and you can star the project
 
