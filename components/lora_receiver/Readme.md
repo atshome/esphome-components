@@ -36,7 +36,7 @@ spi: #SPI BUS
 
 ## Usage examples
 
-ATTENTION: Add SPI Bus 
+ATTENTION: Add SPI Bus and Lora Connect and Lora Receive Can be Added Simultaneously
 
 1. Receiver Needs this Code
 
